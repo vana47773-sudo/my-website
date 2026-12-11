@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Миша Лапух — официальный сайт</title>
+<meta name="claude:search" content="Шуточный сайт про Мишу Лапуха в стиле мемного плаката: громкий заголовок, наклонённые стикеры, шуточные достижения и отзывы, кнопка, которая убегает от курсора. Дружеский юмор, ничего серьёзного.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#2f5bff; --card:#ffffff; --ink:#14183a; --muted:#4b5280;
+  --pink:#ff4fa3; --yellow:#ffe14d; --mint:#3ddc97;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#1b2a78;--card:#262d63;--ink:#f6f4ff;--muted:#b9bfe8;}
+}
+:root[data-theme="dark"]{--bg:#1b2a78;--card:#262d63;--ink:#f6f4ff;--muted:#b9bfe8;}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Nunito",system-ui,sans-serif;font-size:18px;line-height:1.55}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+
+.hero{padding:56px 0 40px;color:#fff;position:relative}
+.hero h1{font-family:"Rubik Mono One","Nunito",sans-serif;font-weight:400;font-size:clamp(2.4rem,11vw,6rem);line-height:1;margin:0 0 20px;text-transform:uppercase;letter-spacing:-.02em}
+.hero h1 span{display:block}
+.hero p{font-size:1.2rem;max-width:36ch;margin:0 0 24px;font-weight:700}
+.sticker{display:inline-block;background:var(--yellow);color:#14183a;font-weight:800;padding:10px 18px;border-radius:12px;transform:rotate(-4deg);box-shadow:5px 5px 0 #14183a;margin-right:10px}
+.sticker.p{background:var(--pink);color:#fff;transform:rotate(3deg)}
+
+section{padding:36px 0}
+h2{font-family:"Rubik Mono One","Nunito",sans-serif;font-weight:400;font-size:clamp(1.4rem,5vw,2rem);color:#fff;margin:0 0 20px;text-transform:uppercase}
+.card{background:var(--card);border-radius:20px;padding:22px 24px;box-shadow:6px 6px 0 #14183a}
+
+.list{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.list li{background:var(--card);border-radius:18px;padding:16px 20px;box-shadow:5px 5px 0 #14183a;display:flex;gap:14px;align-items:flex-start}
+.list b{font-size:1.6rem;line-height:1}
+.list:nth-child(n) li:nth-child(odd){transform:rotate(-.6deg)}
+.list li:nth-child(even){transform:rotate(.6deg)}
+
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.quotes figure{margin:0}
+.quotes blockquote{margin:0 0 8px;font-weight:700}
+.quotes figcaption{color:var(--muted);font-size:.95rem}
+
+.arena{position:relative;min-height:190px;display:grid;place-items:center;overflow:hidden;text-align:center}
+.arena p{margin:0 0 12px;font-weight:800}
+#run{position:relative;background:var(--pink);color:#fff;border:0;font:800 1.1rem "Nunito",sans-serif;padding:16px 28px;border-radius:999px;box-shadow:4px 4px 0 #14183a;cursor:pointer;transition:transform .18s}
+#run:active{box-shadow:1px 1px 0 #14183a}
+#answer{margin-top:16px;font-weight:800;min-height:1.6em}
+
+footer{padding:36px 0 48px;color:#fff;text-align:center;font-weight:700}
+@media (prefers-reduced-motion:reduce){#run{transition:none}}
+#gate{position:fixed;inset:0;z-index:20;background:var(--bg);display:grid;place-items:center;text-align:center;padding:calc(20px + env(safe-area-inset-top,0px)) 20px calc(20px + env(safe-area-inset-bottom,0px))}
+#gate[hidden]{display:none}
+#gate h2{font-size:clamp(1.8rem,9vw,3.6rem);margin:0 0 24px}
+#gate button{display:block;margin:12px auto;font:800 1.15rem "Nunito",sans-serif;border:0;border-radius:999px;padding:16px 30px;cursor:pointer;box-shadow:4px 4px 0 #14183a}
+#go{background:var(--yellow);color:#14183a}
+#nogo{background:transparent;color:#fff;box-shadow:none!important;text-decoration:underline}
+html{-webkit-text-size-adjust:100%}
+body{overflow-x:clip}
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#run,#go,#nogo{min-height:52px}
+@media (max-width:600px){
+  body{font-size:17px}
+  .wrap{padding:0 16px}
+  .hero{padding:36px 0 20px}
+  section{padding:26px 0}
+  .card{padding:18px}
+  .list li{padding:14px 16px;gap:12px}
+  .arena{min-height:230px}
+  .sticker{margin-bottom:10px}
+  #gate h2{font-size:8vw}
+  #gate button{width:100%;max-width:320px}
+}
+#mute{position:fixed;right:16px;top:calc(12px + env(safe-area-inset-top,0px));z-index:10;width:48px;height:48px;border-radius:50%;border:0;background:var(--yellow);color:#14183a;font-size:1.4rem;cursor:pointer;box-shadow:3px 3px 0 #14183a}
+</style>
+</head>
+<body>
+<div id="gate" role="dialog" aria-label="Вход на сайт">
+  <div>
+    <h2>Миша Лапух</h2>
+    <button id="go" type="button">Войти с музыкой 🎺</button>
+    <button id="nogo" type="button">Войти без музыки</button>
+  </div>
+</div>
+<button id="mute" type="button" aria-label="Включить или выключить музыку" hidden>🔇</button>
+<div class="wrap">
+  <header class="hero">
+    <h1><span>Миша</span><span>Лапух</span></h1>
+    <p>Официальный сайт человека, который старался как мог.</p>
+    <span class="sticker">Проверено друзьями</span><span class="sticker p">Без паники</span>
+  </header>
+
+  <main>
+    <section>
+      <h2>Достижения</h2>
+      <ul class="list">
+        <li><b>🏆</b><span>Дважды искал очки, которые были на голове.</span></li>
+        <li><b>🔑</b><span>Знает, где лежат ключи. Точнее, знал минуту назад.</span></li>
+        <li><b>⏰</b><span>Опаздывает с запасом: приходит ровно тогда, когда все уже ушли.</span></li>
+        <li><b>📱</b><span>Единственный, кто звонит на свой телефон со своего телефона.</span></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Отзывы</h2>
+      <div class="quotes">
+        <figure class="card"><blockquote>«Миша — как будильник: вроде есть, а толку нет.»</blockquote><figcaption>Друг детства</figcaption></figure>
+        <figure class="card"><blockquote>«Если Миша сказал «я скоро», доставайте книгу.»</blockquote><figcaption>Тот, кто ждал</figcaption></figure>
+        <figure class="card"><blockquote>«Добрейший человек. Только не просите его держать вашу вещь.»</blockquote><figcaption>Тот, у кого потерялось</figcaption></figure>
+      </div>
+    </section>
+
+    <section>
+      <h2>Главный вопрос</h2>
+      <div class="card arena" id="arena">
+        <div>
+          <p>Кто здесь лапух?</p>
+          <button id="run" type="button">Узнать ответ</button>
+          <div id="answer" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>Все совпадения случайны. Миша, не обижайся. 🙂</footer>
+</div>
+
+<script>
+(function(){
+  var btn=document.getElementById('run'), ans=document.getElementById('answer');
+  var tries=0, max=4;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function dodge(){
+    if(reduce||tries>=max) return;
+    tries++;
+    var a=document.getElementById('arena').clientWidth; var rx=Math.max(0,Math.min(110,(a-btn.offsetWidth)/2-8)); var dx=(Math.random()*2-1)*rx, dy=(Math.random()*2-1)*50;
+    btn.style.transform='translate('+dx+'px,'+dy+'px)';
+    if(tries===max) btn.textContent='Ладно, жми';
+  }
+  btn.addEventListener('pointerenter',function(e){ if(e.pointerType==='mouse') dodge(); });
+  btn.addEventListener('pointerdown',function(e){ if(e.pointerType!=='mouse') dodge(); });
+  btn.addEventListener('click',function(){
+    btn.style.transform='none';
+    ans.textContent=tries>=max||reduce ? 'Миша. Но мы его всё равно любим.' : 'Миша. Даже кнопка убегала от этого вопроса.';
+  });
+})();
+(function(){
+  var gate=document.getElementById('gate'), mute=document.getElementById('mute');
+  var ctx=null, on=false, timer=null, step=0, nextT=0;
+  var mel=[72,76,79,76,81,79,76,72,79,81,84,81,79,76,79,0];
+  var bass=[48,0,0,0,55,0,0,0,52,0,0,0,55,0,0,0];
+  function hz(m){return 440*Math.pow(2,(m-69)/12);}
+  function tone(m,t,d,type,v){
+    var o=ctx.createOscillator(), g=ctx.createGain();
+    o.type=type; o.frequency.value=hz(m);
+    g.gain.setValueAtTime(0.0001,t);
+    g.gain.exponentialRampToValueAtTime(v,t+0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+d);
+    o.connect(g); g.connect(ctx.destination);
+    o.start(t); o.stop(t+d+0.02);
+  }
+  function sched(){
+    while(nextT<ctx.currentTime+0.25){
+      if(mel[step]) tone(mel[step],nextT,0.16,'square',0.07);
+      if(bass[step]) tone(bass[step],nextT,0.7,'triangle',0.16);
+      nextT+=0.2; step=(step+1)%16;
+    }
+  }
+  function start(){
+    try{
+      if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();}
+      ctx.resume(); nextT=ctx.currentTime+0.05; step=0;
+      timer=setInterval(sched,60); on=true; mute.textContent='🔊';
+    }catch(e){ on=false; mute.textContent='🔇'; }
+  }
+  function stop(){ clearInterval(timer); on=false; mute.textContent='🔇'; }
+  function enter(withMusic){
+    gate.hidden=true; mute.hidden=false;
+    if(withMusic) start();
+  }
+  document.getElementById('go').addEventListener('click',function(){enter(true);});
+  document.getElementById('nogo').addEventListener('click',function(){enter(false);});
+  mute.addEventListener('click',function(){ on?stop():start(); });
+})();
+</script>
+</body>
+</html>
